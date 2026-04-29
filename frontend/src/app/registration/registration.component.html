@@ -1,0 +1,145 @@
+<div class="registration-container">
+  <div class="registration-header">
+    <h1>Create Account</h1>
+    <p>Fill in the details to register</p>
+  </div>
+
+  <!-- Success Alert -->
+  <div class="alert alert-success" *ngIf="successMessage">
+    <span class="alert-icon">✓</span>
+    <div class="alert-content">
+      <div class="alert-title">Registration Successful!</div>
+      <div class="alert-message">{{ successMessage }}</div>
+    </div>
+  </div>
+
+  <!-- Error Alert -->
+  <div class="alert alert-error" *ngIf="errorMessage">
+    <span class="alert-icon">✕</span>
+    <div class="alert-content">
+      <div class="alert-title">Registration Failed</div>
+      <div class="alert-message">{{ errorMessage }}</div>
+    </div>
+  </div>
+
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="registration-form">
+    <div class="form-field">
+      <label for="loginName" class="required">Login Name</label>
+      <input 
+        type="text" 
+        id="loginName" 
+        formControlName="loginName" 
+        placeholder="Enter your login name"
+        [class.error]="registrationForm.get('loginName')?.invalid && registrationForm.get('loginName')?.touched"
+      >
+      <span class="error-message" *ngIf="registrationForm.get('loginName')?.invalid && registrationForm.get('loginName')?.touched">
+        <span *ngIf="registrationForm.get('loginName')?.errors?.['required']">Login name is required</span>
+        <span *ngIf="registrationForm.get('loginName')?.errors?.['maxlength']">Login name cannot exceed 50 characters</span>
+      </span>
+    </div>
+
+    <div class="form-field">
+      <label for="firstName" class="required">First Name</label>
+      <input 
+        type="text" 
+        id="firstName" 
+        formControlName="firstName" 
+        placeholder="Enter your first name"
+        [class.error]="registrationForm.get('firstName')?.invalid && registrationForm.get('firstName')?.touched"
+      >
+      <span class="error-message" *ngIf="registrationForm.get('firstName')?.invalid && registrationForm.get('firstName')?.touched">
+        <span *ngIf="registrationForm.get('firstName')?.errors?.['required']">First name is required</span>
+        <span *ngIf="registrationForm.get('firstName')?.errors?.['maxlength']">First name cannot exceed 100 characters</span>
+      </span>
+    </div>
+
+    <div class="form-field">
+      <label for="lastName" class="required">Last Name</label>
+      <input 
+        type="text" 
+        id="lastName" 
+        formControlName="lastName" 
+        placeholder="Enter your last name"
+        [class.error]="registrationForm.get('lastName')?.invalid && registrationForm.get('lastName')?.touched"
+      >
+      <span class="error-message" *ngIf="registrationForm.get('lastName')?.invalid && registrationForm.get('lastName')?.touched">
+        <span *ngIf="registrationForm.get('lastName')?.errors?.['required']">Last name is required</span>
+        <span *ngIf="registrationForm.get('lastName')?.errors?.['maxlength']">Last name cannot exceed 100 characters</span>
+      </span>
+    </div>
+
+    <div class="form-field">
+      <label for="email" class="required">Email</label>
+      <input 
+        type="email" 
+        id="email" 
+        formControlName="email" 
+        placeholder="Enter your email"
+        [class.error]="registrationForm.get('email')?.invalid && registrationForm.get('email')?.touched"
+      >
+      <span class="error-message" *ngIf="registrationForm.get('email')?.invalid && registrationForm.get('email')?.touched">
+        <span *ngIf="registrationForm.get('email')?.errors?.['required']">Email is required</span>
+        <span *ngIf="registrationForm.get('email')?.errors?.['email']">Invalid email format</span>
+        <span *ngIf="registrationForm.get('email')?.errors?.['maxlength']">Email cannot exceed 255 characters</span>
+      </span>
+    </div>
+
+    <div class="form-field password-field">
+      <label for="password" class="required">Password</label>
+      <input 
+        type="password" 
+        id="password" 
+        formControlName="password" 
+        placeholder="Enter your password"
+        [class.error]="registrationForm.get('password')?.invalid && registrationForm.get('password')?.touched"
+      >
+      <button 
+        type="button" 
+        class="password-toggle" 
+        aria-label="Toggle password visibility"
+        (click)="togglePassword('password')"
+      >👁</button>
+      <span class="error-message" *ngIf="registrationForm.get('password')?.invalid && registrationForm.get('password')?.touched">
+        <span *ngIf="registrationForm.get('password')?.errors?.['required']">Password is required</span>
+        <span *ngIf="registrationForm.get('password')?.errors?.['minlength']">Password must be at least 8 characters</span>
+      </span>
+      <span class="helper-text">Minimum 8 characters</span>
+    </div>
+
+    <div class="form-field password-field">
+      <label for="confirmPassword" class="required">Confirm Password</label>
+      <input 
+        type="password" 
+        id="confirmPassword" 
+        formControlName="confirmPassword" 
+        placeholder="Confirm your password"
+        [class.error]="registrationForm.get('confirmPassword')?.invalid && registrationForm.get('confirmPassword')?.touched"
+      >
+      <button 
+        type="button" 
+        class="password-toggle" 
+        aria-label="Toggle password visibility"
+        (click)="togglePassword('confirmPassword')"
+      >👁</button>
+      <span class="error-message" *ngIf="registrationForm.get('confirmPassword')?.invalid && registrationForm.get('confirmPassword')?.touched">
+        <span *ngIf="registrationForm.get('confirmPassword')?.errors?.['required']">Confirm password is required</span>
+        <span *ngIf="registrationForm.errors?.['passwordMismatch']">Passwords do not match</span>
+      </span>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        class="btn btn-primary" 
+        [disabled]="isSubmitting || registrationForm.invalid"
+      >
+        {{ isSubmitting ? 'Creating Account...' : 'Create Account' }}
+      </button>
+      <a href="/login" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+
+  <div class="registration-footer">
+    <p>Already have an account? <a href="/login">Sign in</a></p>
+  </div>
+</div>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .registration-container {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            max-width: 400px;
+            width: 100%;
+            padding: 2rem;
+        }
+
+        .registration-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .registration-header h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 0.5rem;
+        }
+
+        .registration-header p {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-field label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .form-field label.required::after {
+            content: " *";
+            color: #dc3545;
+        }
+
+        .form-field input {
+            height: 2.5rem;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+            color: #212529;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-field input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        .form-field input.error {
+            border-color: #dc3545;
+        }
+
+        .form-field input.error:focus {
+            box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.25);
+        }
+
+        .form-field .error-message {
+            font-size: 0.75rem;
+            color: #dc3545;
+            min-height: 1rem;
+        }
+
+        .form-field .helper-text {
+            font-size: 0.75rem;
+            color: #6c757d;
+        }
+
+        .password-field {
+            position: relative;
+        }
+
+        .password-field input {
+            padding-right: 2.5rem;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6c757d;
+            font-size: 1rem;
+        }
+
+        .password-toggle:hover {
+            color: #495057;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-primary:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #6c757d;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        .btn-secondary:hover {
+            color: #495057;
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 0.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .alert-message {
+            font-size: 0.875rem;
+        }
+
+        .registration-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .registration-footer p {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+
+        .registration-footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .registration-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            .registration-container {
+                padding: 1.5rem;
+            }
+
+            .registration-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-container">
+        <div class="registration-header">
+            <h1>Create Account</h1>
+            <p>Fill in the details to register</p>
+        </div>
+
+        <!-- Success Alert (hidden by default) -->
+        <div class="alert alert-success" style="display: none;">
+            <span class="alert-icon">✓</span>
+            <div class="alert-content">
+                <div class="alert-title">Registration Successful!</div>
+                <div class="alert-message">Your account has been created. You can now log in.</div>
+            </div>
+        </div>
+
+        <!-- Error Alert (hidden by default) -->
+        <div class="alert alert-error" style="display: none;">
+            <span class="alert-icon">✕</span>
+            <div class="alert-content">
+                <div class="alert-title">Registration Failed</div>
+                <div class="alert-message">Please fix the errors below and try again.</div>
+            </div>
+        </div>
+
+        <form class="registration-form">
+            <div class="form-field">
+                <label for="loginName" class="required">Login Name</label>
+                <input type="text" id="loginName" name="loginName" placeholder="Enter your login name" required>
+                <span class="error-message"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="firstName" class="required">First Name</label>
+                <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                <span class="error-message"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="lastName" class="required">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                <span class="error-message"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="email" class="required">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                <span class="error-message"></span>
+            </div>
+
+            <div class="form-field password-field">
+                <label for="password" class="required">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                <button type="button" class="password-toggle" aria-label="Toggle password visibility">👁</button>
+                <span class="error-message"></span>
+                <span class="helper-text">Minimum 8 characters</span>
+            </div>
+
+            <div class="form-field password-field">
+                <label for="confirmPassword" class="required">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                <button type="button" class="password-toggle" aria-label="Toggle password visibility">👁</button>
+                <span class="error-message"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Create Account</button>
+                <a href="/login" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+
+        <div class="registration-footer">
+            <p>Already have an account? <a href="/login">Sign in</a></p>
+        </div>
+    </div>
+</body>
+</html>
