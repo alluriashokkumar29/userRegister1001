@@ -1,0 +1,7 @@
+4acc5348066fcc5a056322a45319b7d1b0e21914a54915d6cb44be2fc951976d
+
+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
+
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+npx github:accionlabs/breeze-code-ontology-generator repo-to-json-tree --repo c:\code\register --out breezeai --upload --user-api-key 4acc5348066fcc5a056322a45319b7d1b0e21914a54915d6cb44be2fc951976d --uuid 11cd4583-8890-4bee-a41d-001d545b52e5 --baseurl https://isometric-backend.accionbreeze.com
